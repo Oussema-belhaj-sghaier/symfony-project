@@ -12,10 +12,16 @@
         {% for author in authors %}
             <tr>
                 <td>{{ author.id }}</td>
-                <td><img src="{{ author.picture }}" width="80"></td>
+                <td>
+                    {% if author.picture %}
+                        <img src="{{ author.picture }}" width="80" alt="{{ author.username }}">
+                    {% else %}
+                        N/A
+                    {% endif %}
+                </td>
                 <td>{{ author.username | upper }}</td>
                 <td>{{ author.email }}</td>
-                <td>{{ author.nb_books }}</td>
+                <td>{{ author.nbBooks }}</td> {# Adapté à la propriété de l'entité #}
             </tr>
         {% endfor %}
     </table>

@@ -2,53 +2,39 @@
 
 namespace App\Controller;
 
+use App\Entity\Author;
+use App\Repository\AuthorRepository;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Annotation\Route;
 
 class AuthorController extends AbstractController
 {
-    // exercice 1
+    // Exercice 1 : afficher un auteur par nom depuis la base de données
     #[Route('/author/{name}', name: 'show_author')]
-    public function showAuthor(string $name): Response
+    public function showAuthor(AuthorRepository $authorRepository, string $name): Response
     {
+        // Récupère l'auteur depuis la base par son nom
+        $author = $authorRepository->findOneBy(['username' => $name]);
+
+        if (!$author) {
+            throw $this->createNotFoundException('Auteur non trouvé');
+        }
+
         return $this->render('author/show.html.twig', [
-            'name' => $name,
+            'author' => $author,
         ]);
     }
 
-    // exercice 2
+    // Exercice 2 : afficher tous les auteurs depuis la base de données
     #[Route('/authors', name: 'list_authors')]
-    public function listAuthors(): Response
+    public function listAuthors(AuthorRepository $authorRepository): Response
     {
-        $authors = [
-            [
-                'id' => 1,
-                'picture' => '/images/Victor-Hugo.jpg',
-                'username' => 'Victor Hugo',
-                'email' => 'victor.hugo@gmail.com',
-                'nb_books' => 100,
-            ],
-            [
-                'id' => 2,
-                'picture' => '/images/william-shakespeare.jpg',
-                'username' => 'William Shakespeare',
-                'email' => 'william.shakespeare@gmail.com',
-                'nb_books' => 200,
-            ],
-            [
-                'id' => 3,
-                'picture' => '/images/Taha-Hussein.jpg',
-                'username' => 'Taha Hussein',
-                'email' => 'taha.hussein@gmail.com',
-                'nb_books' => 300,
-            ],
-        ];
+        // Récupère tous les auteurs
+        $authors = $authorRepository->findAll();
 
         return $this->render('author/list.html.twig', [
             'authors' => $authors,
         ]);
     }
 }
-
-
